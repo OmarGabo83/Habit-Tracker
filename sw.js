@@ -1,4 +1,4 @@
-const CACHE = 'thabat-v2';
+const CACHE = 'thabat-v3';
 const ASSETS = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'firebase-config.js'];
 // Code/markup: network-first so updates appear immediately, cache is the offline fallback.
 // Icons/manifest: cache-first (they rarely change).
@@ -33,5 +33,26 @@ self.addEventListener('fetch', (e) => {
       caches.open(CACHE).then((c) => c.put(e.request, copy));
       return res;
     }).catch(() => caches.match('index.html')))
+  );
+});
+
+// Notification actions: Done / Snooze deep-link back into the app.
+// Honest limit: notifications are shown by the page while open/recently used;
+// there is no server push on the free plan.
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const habitId = e.notification.data && e.notification.data.habitId;
+  const action = e.action === 'done' ? 'done' : e.action === 'snooze' ? 'snooze' : null;
+  const path = './?view=today' + (action && habitId ? '&action=' + action + '&habit=' + encodeURIComponent(habitId) : '');
+  e.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+      for (const client of clients) {
+        if ('focus' in client) {
+          client.navigate(new URL(path, self.registration.scope).href).catch(() => {});
+          return client.focus();
+        }
+      }
+      return self.clients.openWindow(new URL(path, self.registration.scope).href);
+    })
   );
 });
