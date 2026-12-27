@@ -1,13 +1,11 @@
-// Firebase web configuration — EMPTY placeholder.
-// Omar creates his own Firebase project later (see FIREBASE_SETUP.md) and
-// pastes the web config here. Until then the app works fully in guest mode
-// (data stays in this browser). The Firebase web apiKey is a public
-// identifier, not a secret; security comes from Auth + firestore.rules.
+// Firebase web configuration for Thabat (project thabat-omar-d0b55, Spark free).
+// The Firebase web apiKey is a public identifier, not a secret; security
+// comes from Auth + firestore.rules (each user accesses only their own data).
 window.FIREBASE_CONFIG = {
-  apiKey: 'YOUR_API_KEY',
-  authDomain: 'YOUR_PROJECT.firebaseapp.com',
-  projectId: 'YOUR_PROJECT',
-  storageBucket: 'YOUR_PROJECT.firebasestorage.app',
-  messagingSenderId: 'YOUR_SENDER_ID',
-  appId: 'YOUR_APP_ID'
+  apiKey: 'AIzaSyAyHwdPMDQ1IUR61HIjEWC2GuppZh1P34I',
+  authDomain: 'thabat-omar-d0b55.firebaseapp.com',
+  projectId: 'thabat-omar-d0b55',
+  storageBucket: 'thabat-omar-d0b55.firebasestorage.app',
+  messagingSenderId: '475555056828',
+  appId: '1:475555056828:web:12ee4dbfebc467851814b9'
 };
