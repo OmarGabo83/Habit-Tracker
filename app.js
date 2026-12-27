@@ -45,7 +45,7 @@ const I18N = {
     importOk: 'تم الاستيراد ✅', importBad: 'الملف غير صالح أو كبير جدًا.',
     privacy: 'الخصوصية', privacyText: 'بياناتك بتاعتك: كضيف بتفضل في متصفحك، ولو سجلت دخول بتتزامن لحسابك بس. مفيش تتبّع ولا إعلانات.',
     installTitle: '📲 ثبّت ثبات على موبايلك', installHint: 'ثبّته على الشاشة الرئيسية عشان تفتحه بسرعة ويشتغل أوفلاين.',
-    installBtn: 'ثبّت التطبيق', installDismiss: 'مش دلوقتي', installDone: 'اتثبّت ثبات ✅',
+    installBtn: 'ثبّت التطبيق', apkBtn: '🤖 حمّل نسخة أندرويد (APK)', installDismiss: 'مش دلوقتي', installDone: 'اتثبّت ثبات ✅',
     installHelpTitle: 'إزاي تثبّت ثبات', copyLink: 'انسخ الرابط', linkCopied: 'اتنسخ الرابط ✅', copyFail: 'انسخ الرابط يدويًا من شريط العنوان',
     installIos: 'افتح الرابط في Safari\nدوس زرار المشاركة ⬆️\nاختار «إضافة إلى الشاشة الرئيسية»',
     installAndroid: 'افتح قائمة المتصفح ⋮\nاختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»',
@@ -98,7 +98,7 @@ const I18N = {
     importOk: 'Imported ✅', importBad: 'Invalid or oversized file.',
     privacy: 'Privacy', privacyText: 'Your data is yours: as guest it stays in your browser; signed in it syncs to your account only. No tracking, no ads.',
     installTitle: '📲 Install Thabat on your phone', installHint: 'Install it on your home screen for quick access and offline use.',
-    installBtn: 'Install app', installDismiss: 'Not now', installDone: 'Thabat installed ✅',
+    installBtn: 'Install app', apkBtn: '🤖 Download Android app (APK)', installDismiss: 'Not now', installDone: 'Thabat installed ✅',
     installHelpTitle: 'How to install Thabat', copyLink: 'Copy link', linkCopied: 'Link copied ✅', copyFail: 'Copy the link manually from the address bar',
     installIos: 'Open the link in Safari\nTap the Share button ⬆️\nChoose "Add to Home Screen"',
     installAndroid: 'Open the browser menu ⋮\nChoose "Install app" or "Add to Home screen"',
@@ -747,6 +747,7 @@ function installCardHtml(context) {
   return '<section class="card install-card"><h2>' + esc(t('installTitle')) + '</h2>' +
     '<p class="muted">' + esc(t('installHint')) + '</p><div class="row">' +
     '<button class="btn" data-action="install-app">' + esc(t('installBtn')) + '</button>' +
+    '<a class="btn secondary" href="https://github.com/OmarGabo83/Habit-Tracker/releases/download/v1.0.0/Thabat.apk">' + esc(t('apkBtn')) + '</a>' +
     (context === 'home' ? '<button class="btn ghost" data-action="install-dismiss">' + esc(t('installDismiss')) + '</button>' : '') +
     '</div></section>';
 }
