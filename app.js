@@ -1122,7 +1122,7 @@ function viewToday() {
   if (!state.habits.length) {
     h += '<section class="card empty"><div class="big">🌱</div><h2>' + esc(t('emptyTitle')) + '</h2><p>' + esc(t('emptyHint')) + '</p>' +
       '<div class="row" style="justify-content:center"><button class="btn" data-action="add-habit">' + esc(t('addHabit')) + '</button>' +
-      '<button class="btn secondary" data-action="demo">' + esc(t('demo')) + '</button></div></section>' + templatesHtml();
+      '<button class="btn secondary" data-action="demo">' + esc(t('demo')) + '</button></div></section>' + templatesHtml() + challengesHtml();
     return h;
   }
   const groups = routineGroups(state, today);
@@ -1189,7 +1189,7 @@ function heatmapHtml(h) {
 }
 function viewStats() {
   const act = activeHabits();
-  if (!act.length) return '<section class="card empty"><div class="big">📊</div><p>' + esc(t('noStats')) + '</p></section>';
+  if (!act.length) return '<section class="card empty"><div class="big">📊</div><p>' + esc(t('noStats')) + '</p></section>' + insightsHtml();
   const today = todayISO();
   const total = act.reduce((n, h) => n + Object.keys(state.entries[h.id] || {}).length, 0);
   const consistency = act.reduce((n, h) => n + completionRate(h, state.entries, 30, today), 0) / act.length;
